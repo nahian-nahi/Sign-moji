@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SignMoji ✨</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════ ENTRANCE ══════════════ -->
+<div id="entrance-screen">
+  <canvas id="pixel-bg"></canvas>
+
+  <!-- floating emojis bg decoration -->
+  <div class="deco-emojis" id="deco-emojis"></div>
+
+  <div class="entrance-content">
+    <div class="entrance-card">
+
+      <div class="entrance-title">
+        <span class="title-sign">SIGN</span>&nbsp;<span class="title-moji">MOJI</span>
+      </div>
+
+      <div id="pixel-hand"></div>
+
+      <p class="entrance-sub">
+        Show your hand to the camera.<br/>
+        Get your <strong>emoji</strong> instantly.
+      </p>
+
+      <button id="start-btn" class="px-btn">✨ &nbsp;Get Started</button>
+
+      <p class="hint-text">Works in your browser · No signup needed</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ APP ══════════════ -->
+<div id="app-screen" class="hidden">
+
+  <header class="app-header">
+    <div class="logo-small">✨ SignMoji</div>
+    <button id="back-btn" class="back-btn">← Back</button>
+  </header>
+
+  <div class="main-layout">
+
+    <!-- Camera -->
+    <div class="camera-panel">
+      <div class="camera-frame">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay" class="overlay-canvas"></canvas>
+        <div class="scan-line"></div>
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+      </div>
+      <div class="status-bar">
+        <div class="status-dot" id="status-dot"></div>
+        <span id="status-text">Starting camera…</span>
+      </div>
+    </div>
+
+    <!-- Right Panel: Emoji + Legend -->
+    <div class="right-panel">
+
+      <div class="emoji-section">
+        <div class="sign-badge" id="sign-label">Waiting…</div>
+        <div class="emoji-display" id="emoji-display">🤚</div>
+        <div class="confidence-bar-wrap">
+          <div class="confidence-label">Confidence</div>
+          <div class="confidence-bar"><div class="confidence-fill" id="conf-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="emoji-trail" id="emoji-trail"></div>
+
+      <div class="legend">
+        <div class="legend-title">— SIGNS I KNOW —</div>
+        <div class="legend-grid" id="legend-grid"></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1640029074/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1620248257/drawing_utils.js" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>
